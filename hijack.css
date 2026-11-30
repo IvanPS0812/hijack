@@ -1,0 +1,225 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    background: #e9b58b;
+    font-family: "Doto";
+    color: #333;
+    font-size: 16px;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    counter-reset: encerts;
+}
+
+header {
+    width: 100%;
+    height: 50px;
+    background-color: bisque;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 30px;
+    padding-right: 30px;
+    background-image: url("assets/tejado.jpg");
+    background-size: 300px;
+    color: white;
+}
+
+header h1 {
+    font-size: 1.8em;
+    background-color: rgb(234, 106, 42);
+}
+
+main {
+    width: 100%;
+    flex: 1;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-image: url("assets/wall.jpg");
+    background-size: cover;
+}
+
+footer {
+    width: 100%;
+    height: 60px;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    background-image: url("assets/vorera.jpg");
+    background-size: cover;
+}
+
+footer h3 {
+    font-size: 1.6em;
+    padding: 0 10px 0 10px;
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+footer a {
+    font-size: 0.8em;
+    padding: 0 10px 0 10px;
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+ul.fachada {
+    max-width: 800px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+    padding: 20px;
+}
+
+li.ventana {
+    width: 150px;
+    height: 150px;
+    outline: 4px solid black;
+    list-style: none;
+    position: relative;
+
+    background: radial-gradient(
+        circle,
+        rgba(252, 189, 70, 1) 0%,
+        rgba(0, 0, 0, 1) 60%
+    );
+}
+
+.ladron {
+  width: 100px;
+  height: 100px;
+  background-image: url("assets/ladron.png");
+  background-size: cover;
+  appearance: none;
+  cursor: crosshair;
+  position: absolute;
+  top: 40%;
+  left: 20%;
+  margin: auto;
+  z-index: 1;
+  transition: filter 1s linear;
+  animation: amagar-lladre 2s ease-in-out infinite; 
+}
+
+.ladron:checked {
+    filter: opacity(0.8) hue-rotate(180deg);
+    counter-increment: encerts;
+}
+
+.persiana {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    background: repeating-linear-gradient(
+        to bottom,
+        #eeeeee 0px,
+        #eeeeee 3px,
+        #888888 4px,
+        #888888 5px
+    );
+    border: 4px solid black;
+    z-index: 2;
+}
+
+footer h3::after {
+    content: counter(encerts);
+}
+
+.ventana:has(.ladron:checked)::after {
+    content: "+1!";
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    color: white;
+    font-size: 1.5em;
+    font-weight: bold;
+    z-index: 3;
+}
+
+@keyframes amagar-lladre { 
+0% { 
+top: 0; 
+} 
+50% { 
+top: 40%; 
+} 
+100% { 
+top: 0; 
+} 
+}
+.ventana:nth-child(1) .ladron { 
+  animation-duration: 3s; 
+} 
+.ventana:nth-child(3) .ladron { 
+  animation-duration: 0.5s; 
+} 
+.ventana:nth-child(4) .ladron { 
+  animation-duration: 5s; 
+} 
+.ventana:nth-child(5) .ladron { 
+  animation-duration: 0.67s; 
+} 
+.ventana:nth-child(6) .ladron { 
+  animation-duration: 2.5s; 
+} 
+.ventana:nth-child(7) .ladron { 
+  animation-duration: 0.7s; 
+} 
+.ventana:nth-child(9) .ladron { 
+  animation-duration: 1s; 
+} 
+.game-over {
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    top: -100vh;
+    left: 0;
+    z-index: 999;
+    opacity: 0;
+
+    background: repeating-linear-gradient(
+        130deg,
+        #00bfff 0px,
+        #00bfff 100px,
+        #baff00 100px,
+        #baff00 200px
+    );
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: appear 0.25s forwards;
+    animation-delay: 10s;
+}
+
+.game-over h3::after {
+    content: counter(encerts);
+}
+
+@keyframes appear {
+    0% {
+        top: -100vh;
+        opacity: 0;
+    }
+
+    100% {
+        top: 0;
+        opacity: 1;
+    }
+}
